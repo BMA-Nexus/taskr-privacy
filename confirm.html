@@ -1,21 +1,273 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Taskr – Bevestiging</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{background:#000;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center}p{opacity:.6;font-size:14px}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030d12">
+<title>Taskr</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:#030d12 linear-gradient(135deg,#030d12,#041520,#042a1a);font-family:Georgia,serif;color:#ffffff;text-align:center;line-height:1.5}
+.card{width:100%;max-width:400px;padding:36px 24px 28px;border-radius:24px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)}
+.logo{width:64px;height:64px;margin:0 auto 14px;border-radius:16px;background:#000000;border:1px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center}
+.logo svg{width:40px;height:40px;display:block}
+.brand{font-size:13px;font-weight:bold;letter-spacing:3px;color:#00e8a8;margin-bottom:14px}
+h1{font-size:23px;line-height:1.3;color:#ffffff;margin-bottom:12px}
+.text{font-size:16px;color:#c8d8e8;margin-bottom:26px}
+.text:empty{display:none}
+.btn{display:block;width:100%;min-height:52px;padding:14px 16px;border-radius:14px;font-family:inherit;font-size:17px;font-weight:bold;line-height:1.3;text-decoration:none}
+.main{background:#00c98a linear-gradient(135deg,#00c98a,#00ff99);color:#030d12;margin-bottom:12px}
+.store{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.16);color:#c8d8e8;font-size:15px}
+h1,p,a{overflow-wrap:anywhere}
+h1,.text{text-wrap:balance}
+h1:lang(ja){word-break:auto-phrase}
+a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+</style>
 </head>
 <body>
-<div>
-  <p>E-mail bevestigd. De app openen...</p>
-</div>
+<main class="card" id="card">
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M18,55 L42,79 L82,28" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="brand">TASKR</p>
+<h1 id="title">Continue in Taskr</h1>
+<p class="text" id="body"></p>
+<noscript><p class="text">This page needs JavaScript to open Taskr. Turn it on and reload the page.</p></noscript>
+<a class="btn main" id="open" hidden>Open Taskr</a>
+<a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.bmanexus.taskr" rel="noreferrer">Get Taskr on Google Play</a>
+</main>
 <script>
-  var hash = window.location.hash || window.location.search;
-  if (hash) {
-    window.location.href = "taskr://confirm" + hash;
+(function () {
+  var HOST = 'confirm';
+  var TEXT = {
+    en: {
+      button: 'Open Taskr',
+      store: 'Get Taskr on Google Play',
+      openTitle: 'Opening Taskr',
+      errorTitle: 'This link no longer works',
+      computerTitle: 'Continue on your Android phone',
+      emptyTitle: 'Continue in Taskr'
+    },
+    nl: {
+      button: 'Open Taskr',
+      store: 'Download Taskr via Google Play',
+      openTitle: 'Taskr wordt geopend',
+      errorTitle: 'Deze link werkt niet meer',
+      computerTitle: 'Ga verder op je Android-telefoon',
+      emptyTitle: 'Ga verder in Taskr'
+    },
+    de: {
+      button: 'Taskr öffnen',
+      store: 'Bei Google Play laden',
+      openTitle: 'Taskr wird geöffnet',
+      errorTitle: 'Dieser Link ist nicht mehr gültig',
+      computerTitle: 'Weiter auf deinem Android-Handy',
+      emptyTitle: 'Weiter in Taskr'
+    },
+    es: {
+      button: 'Abrir Taskr',
+      store: 'Descargar en Google Play',
+      openTitle: 'Abriendo Taskr',
+      errorTitle: 'Este enlace ya no funciona',
+      computerTitle: 'Continúa en tu teléfono Android',
+      emptyTitle: 'Continúa en Taskr'
+    },
+    fr: {
+      button: 'Ouvrir Taskr',
+      store: 'Télécharger sur Google Play',
+      openTitle: 'Ouverture de Taskr',
+      errorTitle: 'Ce lien ne fonctionne plus',
+      computerTitle: 'Continuez sur votre téléphone Android',
+      emptyTitle: 'Continuez dans Taskr'
+    },
+    pt: {
+      button: 'Abrir o Taskr',
+      store: 'Baixar o Taskr no Google Play',
+      openTitle: 'Abrindo o Taskr',
+      errorTitle: 'Este link não funciona mais',
+      computerTitle: 'Continue no seu celular Android',
+      emptyTitle: 'Continue no Taskr'
+    },
+    tr: {
+      button: 'Taskr\'ı aç',
+      store: 'Taskr\'ı Google Play\'den indir',
+      openTitle: 'Taskr açılıyor',
+      errorTitle: 'Bu bağlantı artık çalışmıyor',
+      computerTitle: 'Android telefonda devam et',
+      emptyTitle: 'Taskr\'da devam et'
+    },
+    ar: {
+      button: 'فتح Taskr',
+      store: 'تنزيل Taskr من Google Play',
+      openTitle: 'جارٍ فتح Taskr',
+      errorTitle: 'هذا الرابط لم يعد يعمل',
+      computerTitle: 'تابع على هاتف أندرويد الخاص بك',
+      emptyTitle: 'تابع في Taskr'
+    },
+    hi: {
+      button: 'Taskr खोलें',
+      store: 'Google Play पर Taskr पाएँ',
+      openTitle: 'Taskr खुल रहा है',
+      errorTitle: 'यह लिंक अब काम नहीं करता',
+      computerTitle: 'अपने Android फ़ोन पर जारी रखें',
+      emptyTitle: 'Taskr में जारी रखें'
+    },
+    zh: {
+      button: '打开 Taskr',
+      store: '从 Google Play 下载 Taskr',
+      openTitle: '正在打开 Taskr',
+      errorTitle: '此链接已失效',
+      computerTitle: '请在你的 Android 手机上继续',
+      emptyTitle: '请在 Taskr 中继续'
+    },
+    ja: {
+      button: 'Taskr を開く',
+      store: 'Google Play で Taskr を入手',
+      openTitle: 'Taskr を開いています',
+      errorTitle: 'このリンクは無効になりました',
+      computerTitle: 'Android スマートフォンで続けてください',
+      emptyTitle: 'Taskr で続けてください'
+    },
+    ko: {
+      button: 'Taskr 열기',
+      store: 'Google Play에서 Taskr 받기',
+      openTitle: 'Taskr 여는 중',
+      errorTitle: '이 링크는 더 이상 작동하지 않습니다',
+      computerTitle: 'Android 휴대전화에서 계속하세요',
+      emptyTitle: 'Taskr에서 계속하세요'
+    }
+  };
+  var PAGE = {
+    en: {
+      openBody: 'Taskr opens by itself. Nothing happening? Tap the button below.',
+      errorBody: 'It has expired or was already used. Open Taskr and sign in. If your email address is not confirmed yet, you can ask for a new email in the app.',
+      computerBody: 'Taskr is an app for Android phones. Open Taskr on your phone to continue. If the app asks, sign in with your email address.',
+      computerErrorBody: 'It has expired or was already used. Open Taskr on your Android phone and sign in. If your email address is not confirmed yet, you can ask for a new email in the app.',
+      emptyBody: 'Tap the button to open the app.'
+    },
+    nl: {
+      openBody: 'Taskr gaat vanzelf open. Gebeurt er niets? Tik dan op de knop hieronder.',
+      errorBody: 'De link is verlopen of al gebruikt. Open Taskr en log in. Is je e-mailadres nog niet bevestigd? Dan kun je in de app een nieuwe mail vragen.',
+      computerBody: 'Taskr is een app voor Android-telefoons. Open Taskr op je telefoon om verder te gaan. Vraagt de app erom, log dan in met je e-mailadres.',
+      computerErrorBody: 'De link is verlopen of al gebruikt. Open Taskr op je Android-telefoon en log in. Is je e-mailadres nog niet bevestigd? Dan kun je in de app een nieuwe mail vragen.',
+      emptyBody: 'Tik op de knop om de app te openen.'
+    },
+    de: {
+      openBody: 'Taskr öffnet sich von selbst. Passiert nichts? Dann tippe auf den Button unten.',
+      errorBody: 'Der Link ist abgelaufen oder wurde schon benutzt. Öffne Taskr und melde dich an. Ist deine E-Mail-Adresse noch nicht bestätigt? Dann kannst du in der App eine neue E-Mail anfordern.',
+      computerBody: 'Taskr ist eine App für Android-Handys. Öffne Taskr auf deinem Handy, um weiterzumachen. Wenn die App danach fragt, melde dich mit deiner E-Mail-Adresse an.',
+      computerErrorBody: 'Der Link ist abgelaufen oder wurde schon benutzt. Öffne Taskr auf deinem Android-Handy und melde dich an. Ist deine E-Mail-Adresse noch nicht bestätigt? Dann kannst du in der App eine neue E-Mail anfordern.',
+      emptyBody: 'Tippe auf den Button, um die App zu öffnen.'
+    },
+    es: {
+      openBody: 'Taskr se abre solo. ¿No pasa nada? Toca el botón de abajo.',
+      errorBody: 'El enlace ha expirado o ya se ha usado. Abre Taskr e inicia sesión. ¿Tu correo electrónico aún no está confirmado? Puedes solicitar un correo nuevo en la app.',
+      computerBody: 'Taskr es una app para teléfonos Android. Abre Taskr en tu teléfono para continuar. Si la app te lo pide, inicia sesión con tu correo electrónico.',
+      computerErrorBody: 'El enlace ha expirado o ya se ha usado. Abre Taskr en tu teléfono Android e inicia sesión. ¿Tu correo electrónico aún no está confirmado? Puedes solicitar un correo nuevo en la app.',
+      emptyBody: 'Toca el botón para abrir la app.'
+    },
+    fr: {
+      openBody: 'Taskr s\'ouvre tout seul. Rien ne se passe ? Appuyez sur le bouton ci-dessous.',
+      errorBody: 'Le lien a expiré ou a déjà été utilisé. Ouvrez Taskr et connectez-vous. Votre adresse e-mail n\'est pas encore confirmée ? Vous pouvez demander un nouvel e-mail dans l\'app.',
+      computerBody: 'Taskr est une app pour téléphones Android. Ouvrez Taskr sur votre téléphone pour continuer. Si l\'app vous le demande, connectez-vous avec votre adresse e-mail.',
+      computerErrorBody: 'Le lien a expiré ou a déjà été utilisé. Ouvrez Taskr sur votre téléphone Android et connectez-vous. Votre adresse e-mail n\'est pas encore confirmée ? Vous pouvez demander un nouvel e-mail dans l\'app.',
+      emptyBody: 'Appuyez sur le bouton pour ouvrir l\'app.'
+    },
+    pt: {
+      openBody: 'O Taskr abre sozinho. Nada aconteceu? Toque no botão abaixo.',
+      errorBody: 'O link expirou ou já foi usado. Abra o Taskr e entre na sua conta. Seu endereço de e-mail ainda não foi confirmado? Você pode solicitar um novo e-mail no app.',
+      computerBody: 'O Taskr é um app para celulares Android. Abra o Taskr no seu celular para continuar. Se o app pedir, entre com seu endereço de e-mail.',
+      computerErrorBody: 'O link expirou ou já foi usado. Abra o Taskr no seu celular Android e entre na sua conta. Seu endereço de e-mail ainda não foi confirmado? Você pode solicitar um novo e-mail no app.',
+      emptyBody: 'Toque no botão para abrir o app.'
+    },
+    tr: {
+      openBody: 'Taskr kendiliğinden açılır. Hiçbir şey olmuyor mu? Aşağıdaki düğmeye dokun.',
+      errorBody: 'Süresi doldu veya zaten kullanıldı. Taskr\'ı aç ve giriş yap. E-posta adresin henüz onaylanmadı mı? Uygulamada yeni bir e-posta isteyebilirsin.',
+      computerBody: 'Taskr, Android telefonlar için bir uygulamadır. Devam etmek için Taskr\'ı telefonunda aç. Uygulama isterse e-posta adresinle giriş yap.',
+      computerErrorBody: 'Süresi doldu veya zaten kullanıldı. Taskr\'ı Android telefonunda aç ve giriş yap. E-posta adresin henüz onaylanmadı mı? Uygulamada yeni bir e-posta isteyebilirsin.',
+      emptyBody: 'Uygulamayı açmak için düğmeye dokun.'
+    },
+    ar: {
+      openBody: 'سيتم فتح Taskr تلقائيًا. إذا لم يحدث شيء، فانقر على الزر أدناه.',
+      errorBody: 'انتهت صلاحية الرابط أو سبق استخدامه. افتح Taskr وسجّل الدخول. إذا لم يتم تأكيد عنوان بريدك الإلكتروني بعد، فيمكنك طلب رسالة بريد إلكتروني جديدة من داخل التطبيق.',
+      computerBody: 'تطبيق Taskr مخصّص لهواتف أندرويد. افتح Taskr على هاتفك للمتابعة. إذا طلب التطبيق ذلك، فسجّل الدخول باستخدام عنوان بريدك الإلكتروني.',
+      computerErrorBody: 'انتهت صلاحية الرابط أو سبق استخدامه. افتح Taskr على هاتف أندرويد الخاص بك وسجّل الدخول. إذا لم يتم تأكيد عنوان بريدك الإلكتروني بعد، فيمكنك طلب رسالة بريد إلكتروني جديدة من داخل التطبيق.',
+      emptyBody: 'انقر على الزر لفتح التطبيق.'
+    },
+    hi: {
+      openBody: 'Taskr अपने आप खुल जाएगा। कुछ नहीं हो रहा है? तो नीचे दिए गए बटन पर टैप करें।',
+      errorBody: 'यह लिंक समाप्त हो गया है या पहले ही उपयोग हो चुका है। Taskr खोलें और साइन इन करें। अगर आपके ईमेल पते की पुष्टि अभी तक नहीं हुई है, तो आप ऐप में नया ईमेल माँग सकते हैं।',
+      computerBody: 'Taskr एक ऐप है जो Android फ़ोन के लिए बना है। जारी रखने के लिए अपने फ़ोन पर Taskr खोलें। अगर ऐप पूछे, तो अपने ईमेल पते से साइन इन करें।',
+      computerErrorBody: 'यह लिंक समाप्त हो गया है या पहले ही उपयोग हो चुका है। अपने Android फ़ोन पर Taskr खोलें और साइन इन करें। अगर आपके ईमेल पते की पुष्टि अभी तक नहीं हुई है, तो आप ऐप में नया ईमेल माँग सकते हैं।',
+      emptyBody: 'ऐप खोलने के लिए बटन पर टैप करें।'
+    },
+    zh: {
+      openBody: 'Taskr 会自动打开。如果没有反应，请点击下方的按钮。',
+      errorBody: '链接已过期或已被使用。请打开 Taskr 并登录。如果你的电子邮件地址尚未确认，可以在应用中重新发送确认邮件。',
+      computerBody: 'Taskr 是一款适用于 Android 手机的应用。请在你的手机上打开 Taskr 以继续。如果应用要求，请使用你的电子邮件地址登录。',
+      computerErrorBody: '链接已过期或已被使用。请在你的 Android 手机上打开 Taskr 并登录。如果你的电子邮件地址尚未确认，可以在应用中重新发送确认邮件。',
+      emptyBody: '请点击按钮打开应用。'
+    },
+    ja: {
+      openBody: 'Taskr が自動的に開きます。何も起こらない場合は、下のボタンをタップしてください。',
+      errorBody: 'リンクの有効期限が切れているか、すでに使用されています。Taskr を開いてログインしてください。メールアドレスがまだ確認されていない場合は、アプリから新しいメールをリクエストできます。',
+      computerBody: 'Taskr は Android スマートフォン向けのアプリです。続けるには、スマートフォンで Taskr を開いてください。アプリで求められたら、メールアドレスでログインしてください。',
+      computerErrorBody: 'リンクの有効期限が切れているか、すでに使用されています。Android スマートフォンで Taskr を開いて、ログインしてください。メールアドレスがまだ確認されていない場合は、アプリから新しいメールをリクエストできます。',
+      emptyBody: 'ボタンをタップしてアプリを開いてください。'
+    },
+    ko: {
+      openBody: 'Taskr가 자동으로 열립니다. 아무 반응이 없으면 아래 버튼을 누르세요.',
+      errorBody: '링크가 만료되었거나 이미 사용되었습니다. Taskr를 열고 로그인하세요. 이메일 주소가 아직 확인되지 않았다면 앱에서 새 이메일을 요청할 수 있습니다.',
+      computerBody: 'Taskr는 Android 휴대전화용 앱입니다. 계속하려면 휴대전화에서 Taskr를 여세요. 앱에서 요청하면 이메일 주소로 로그인하세요.',
+      computerErrorBody: '링크가 만료되었거나 이미 사용되었습니다. Android 휴대전화에서 Taskr를 열고 로그인하세요. 이메일 주소가 아직 확인되지 않았다면 앱에서 새 이메일을 요청할 수 있습니다.',
+      emptyBody: '버튼을 눌러 앱을 여세요.'
+    }
+  };
+  var RTL = { ar: true };
+  var w = window, d = document, loc = w.location, nav = w.navigator || {};
+  var data = loc.hash || loc.search || '';
+  var target = 'taskr://' + HOST + data;
+  var params = new URLSearchParams(data.slice(1));
+  var failed = !params.get('access_token') && !!(params.get('error') || params.get('error_code'));
+  var secret = !!(params.get('access_token') || params.get('refresh_token') || params.get('code'));
+  var ua = String(nav.userAgent || '');
+  var android = /Android/i.test(ua) || ((nav.maxTouchPoints || 0) > 0 && /Linux|CrOS/i.test(ua));
+  var state = !android ? (failed ? 'computerError' : 'computer') : !data ? 'empty' : failed ? 'error' : 'open';
+  var list = nav.languages && nav.languages.length ? nav.languages : [nav.language || ''];
+  var lang = 'en';
+  for (var i = 0; i < list.length; i++) {
+    var base = String(list[i] || '').toLowerCase().split(/[-_]/)[0];
+    if (Object.prototype.hasOwnProperty.call(TEXT, base)) { lang = base; break; }
   }
-  setTimeout(function() {
-    document.querySelector('p').textContent = 'Open de Taskr app handmatig om verder te gaan.';
-  }, 3000);
+  function t(key) {
+    var a = PAGE[lang] || {}, b = TEXT[lang] || {};
+    return a[key] || b[key] || PAGE.en[key] || TEXT.en[key] || '';
+  }
+  d.documentElement.lang = lang;
+  if (RTL[lang]) ['title', 'body', 'open', 'store'].forEach(function (id) { d.getElementById(id).setAttribute('dir', 'rtl'); });
+  d.getElementById('title').textContent = t((state === 'computerError' ? 'error' : state) + 'Title');
+  d.getElementById('body').textContent = t(state + 'Body');
+  d.getElementById('store').textContent = t('store');
+  var open = d.getElementById('open');
+  open.textContent = t('button');
+  function tidy() {
+    try { w.history.replaceState(null, '', loc.pathname); } catch (e) {}
+  }
+  if (!android) {
+    if (secret) tidy();
+  } else {
+    open.setAttribute('href', target);
+    open.hidden = false;
+  }
+  if (state === 'open') {
+    d.addEventListener('visibilitychange', function () {
+      if (secret && d.visibilityState === 'hidden') tidy();
+    });
+    loc.href = target;
+  }
+})();
 </script>
 </body>
 </html>
