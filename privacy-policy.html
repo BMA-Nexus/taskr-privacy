@@ -30,7 +30,7 @@
 <body>
   <div class="wrap">
     <h1>Taskr Privacy Policy</h1>
-    <p class="sub">Last updated: December 27, 2026 · Version 2.9.1</p>
+    <p class="sub">Last updated: December 28, 2026 · Version 2.9.2</p>
     <span class="badge">BMA Nexus</span>
 
     <p>
@@ -127,7 +127,7 @@
     <h3>1.8 Notification content (lock-screen visibility)</h3>
     <p>Both local reminders and shared-task push notifications include the task text in the notification body:</p>
     <ul>
-      <li><strong>Local notifications</strong>: when you schedule a reminder, the notification body contains the task title only (not the task's details text). This is generated and stored entirely on your device by Android. The optional recurring reminder ("nudge") that you can switch on in Settings contains a fixed text and no task content.</li>
+      <li><strong>Local notifications</strong>: when you schedule a reminder, the notification body contains the task title only (not the task's details text). This is generated and stored entirely on your device by Android. The optional recurring reminder that you can switch on in Settings contained a fixed text and no task content up to app version 1.8.2. As of app version 1.8.3 it is the Task summary: it says how many tasks you have, for example for today, and names up to four of them, including tasks from shared lists. Your device puts this text together at the moment the notification appears; we do not receive it.</li>
       <li><strong>Shared-task push notifications</strong> (Firebase Cloud Messaging): when a member of a shared list adds or completes a task, the other members receive a push notification; editing a task does not trigger one. The title is the list name and the body is the task text preceded by "New task:" or "Task completed:" (in the app language of the member who acted). The notification does not name the member who acted. The body is capped at 240 characters and sanitized (control characters stripped) before being sent through Google's FCM servers.</li>
       <li><strong>Lock screen visibility</strong>: by default, Android shows notification content on the lock screen. Anyone with physical access to your device may see the task text. If your tasks contain sensitive information, we recommend changing your Android notification settings to "Hide sensitive content" or "Don't show notifications at all" on the lock screen.</li>
       <li><strong>Accessibility services</strong>: notification bodies are readable by Android accessibility services (e.g. TalkBack, third-party screen readers). Be aware that accessibility apps you have installed may receive your task text.</li>
@@ -276,8 +276,11 @@
     <p>If you add a location to a task and tap "Open in Maps", Taskr launches your device's default maps application
        (Google Maps, Apple Maps, etc.) with the address you entered or, if the task has coordinates, with those coordinates (the text you typed is then passed along as a label). We do not send the location to any server — we simply hand off
        to your maps app. The maps app's privacy policy applies once the handoff occurs.</p>
-    <p>As of app version 1.8.2, if you tap a phone number in a task or note, Taskr opens your device's phone app with that number filled in. Whether to call is up to you:
-       Taskr does not place calls itself, has no permission to do so, and does not send or record which number you tapped.</p>
+    <p>As of app version 1.8.2, if you tap a phone number in a task or note, Taskr can open your device's phone app with that number filled in. As of app version 1.8.3, you can also choose WhatsApp or your messaging app, which then opens with that number,
+       and a reminder for a task that contains a phone number has a button that opens your phone app in the same way. Whether to call or write is up to you:
+       Taskr does not place calls or send messages itself, has no permission to do so, and does not send or record which number you tapped.
+       To decide which of these buttons to show, Taskr checks on your device whether WhatsApp or WhatsApp Business is installed and whether there is a messaging app; the result is not stored and does not leave your device.
+       Once the app you chose opens, its own privacy policy applies.</p>
 
     <h3>6.5 External browser (URL handoff)</h3>
     <p>Taskr automatically detects URLs in your task text, subtask text, task details and Notebook notes (matching <code>https://...</code> and <code>www....</code> patterns). When you tap such a link:</p>
@@ -384,7 +387,7 @@
       <li><strong>Attachments</strong> (if you are signed in): every file you uploaded that is still linked to a task you can reach at that moment (your personal tasks and tasks in the shared lists you are still in) is deleted from Supabase Storage. Files on tasks in lists you left earlier are no longer reachable from the app; they are removed only when your account is deleted through the e-mail route (Section 10.2). The same applies to files that are no longer linked to any task.</li>
       <li><strong>Shared lists you own</strong>: each is unshared (cascade delete — see Section 5.3). All members lose access.</li>
       <li><strong>Shared lists you joined</strong>: you leave each (your membership is removed; the list survives for the owner and other members).</li>
-      <li><strong>On-device data</strong>: <code>tf-v4</code>, <code>tf-notes</code>, all corruption backups, the local copy of shared tasks, the offline queue, the cache of opened attachments, the record of a registration awaiting confirmation, with its e-mail address, the token of an invite link that awaits your sign-in, the copy kept while you stop sharing a list, the record of your shared lists, the records for using more than one device (<code>tf-notes-was</code>, <code>tf-before</code>), the record of what was last exchanged with your account (<code>tf-synced</code>), the smaller records <code>tf-half-share</code>, <code>tf-too-big</code> and <code>tf-owner-proof</code> and the marker <code>tf-pull-pending</code> (Section 4.1), and the short codes (<code>tf-codes</code>, Section 6.10) are removed. Not removed are your sign-in session (if you are signed in, you stay signed in) and technical records without task content, such as the local trial and Pro-status record <code>tf-pro-v1</code> (Section 4.1), the record about your age group (<code>tf-age</code>, Section 11), the rating counter and its dates (Sections 1.7 and 6.10) and a one-time maintenance marker for reminders. While you stay signed in, <code>tf-v4</code> still holds the one-way code of your account and a new random number for this device, and <code>tf-pro-v1</code> can still hold the last confirmed status of your account, including its account identifier and creation date.</li>
+      <li><strong>On-device data</strong>: <code>tf-v4</code>, <code>tf-notes</code>, all corruption backups, the local copy of shared tasks, the offline queue, the cache of opened attachments, the record of a registration awaiting confirmation, with its e-mail address, the token of an invite link that awaits your sign-in, the copy kept while you stop sharing a list, the record of your shared lists, the records for using more than one device (<code>tf-notes-was</code>, <code>tf-before</code>), the record of what was last exchanged with your account (<code>tf-synced</code>), the smaller records <code>tf-half-share</code>, <code>tf-too-big</code> and <code>tf-owner-proof</code> and the marker <code>tf-pull-pending</code> (Section 4.1), the note of when you closed the message that notifications are switched off (<code>tf-notif-off</code>), and the short codes (<code>tf-codes</code>, Section 6.10) are removed. Not removed are your sign-in session (if you are signed in, you stay signed in) and technical records without task content, such as the local trial and Pro-status record <code>tf-pro-v1</code> (Section 4.1), the record about your age group (<code>tf-age</code>, Section 11), the rating counter and its dates (Sections 1.7 and 6.10) and a one-time maintenance marker for reminders. While you stay signed in, <code>tf-v4</code> still holds the one-way code of your account and a new random number for this device, and <code>tf-pro-v1</code> can still hold the last confirmed status of your account, including its account identifier and creation date.</li>
       <li><strong>Cloud user data</strong> (if you are signed in): your <code>user_data</code> row is wiped (lists, tasks, notes and settings set to empty). Your other devices are not cleared: each of them keeps its own copy, which can be saved in your account again when you use Taskr there (as of app version 1.8.2, the app normally asks you first which version to keep). To remove everything, clear each device.</li>
     </ol>
     <p>This action is irreversible. Local notifications you previously scheduled are also cancelled. Note that "Clear all data" does <strong>not</strong> delete your Supabase Auth account itself (your e-mail + password remain) — see 10.2 for full account deletion.</p>
@@ -434,6 +437,12 @@
        at the URL where this page is published.</p>
 
     <h3>12.1 Version history</h3>
+    <p><strong>Version 2.9.2 (December 28, 2026)</strong>:</p>
+    <ul>
+      <li>As of app version 1.8.3: the optional recurring reminder is now the Task summary, a notification that names tasks (Section 1.8).</li>
+      <li>As of app version 1.8.3: a phone number in a task or note can also be opened in WhatsApp or your messaging app, and a reminder can have a button that opens your phone app (Section 6.4).</li>
+      <li>As of app version 1.8.3: &ldquo;Clear all data&rdquo; also removes the note of when you closed the message that notifications are switched off (Section 10.1).</li>
+    </ul>
     <p><strong>Version 2.9.1 (December 27, 2026)</strong>:</p>
     <ul>
       <li>As of app version 1.8.2: a change to a shared task that has waited on your device for more than 7 days, for example because you were offline, is now still sent instead of removed (Section 4.1).</li>
