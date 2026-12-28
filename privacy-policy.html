@@ -30,7 +30,7 @@
 <body>
   <div class="wrap">
     <h1>Taskr Privacy Policy</h1>
-    <p class="sub">Last updated: December 28, 2026 · Version 2.9.2</p>
+    <p class="sub">Last updated: December 28, 2026 · Version 2.9.3</p>
     <span class="badge">BMA Nexus</span>
 
     <p>
@@ -369,7 +369,7 @@
       <li><strong>Right to rectification (Art. 16)</strong> — correct inaccurate or incomplete data (you can do this yourself from within the app, or contact us).</li>
       <li><strong>Right to erasure (Art. 17)</strong> — request deletion of your account and all associated data (see Section 10).</li>
       <li><strong>Right to restriction of processing (Art. 18)</strong> — ask us to limit how we use your data while a dispute is being resolved.</li>
-      <li><strong>Right to data portability (Art. 20)</strong> — receive your data in a machine-readable format. You can export your data yourself from Settings: "Export data" gives a CSV of your personal task list (without coordinates, attachments, per-task timezone or shared tasks), "Export notes (CSV)" a CSV of your Notebook, and "Create backup (JSON)" a restorable backup of your lists, tasks (all fields), settings, tour state and notes. Attachment files and shared lists are not part of any export; attachments can be opened and saved one by one from the task. For anything not covered, contact us.</li>
+      <li><strong>Right to data portability (Art. 20)</strong> — receive your data in a machine-readable format. You can export your data yourself from Settings (as of app version 1.8.3 under "Your data", where these three are called "Tasks to Excel", "Notes to Excel" and "Back up"): "Export data" gives a CSV of your personal task list (without coordinates, attachments, per-task timezone or shared tasks), "Export notes (CSV)" a CSV of your Notebook, and "Create backup (JSON)" a restorable backup of your lists, tasks (all fields), settings, tour state and notes. Attachment files and shared lists are not part of any export; attachments can be opened and saved one by one from the task. For anything not covered, contact us.</li>
       <li><strong>Right to object (Art. 21)</strong> — object to processing based on legitimate interests.</li>
       <li><strong>Right to withdraw consent (Art. 7(3))</strong> — withdraw consent for processing where consent is the legal basis (you can disable notifications, which also cancels the reminders already scheduled on your device, sign out on each of your devices, or delete your account at any time).</li>
       <li><strong>Right to lodge a complaint (Art. 77)</strong> — file a complaint with your national supervisory authority. In the Netherlands this is the
@@ -382,7 +382,7 @@
     <p>Creating an account is entirely optional. The app works fully offline without one.</p>
 
     <h3 id="data-deletion">10.1 Clear all data (in Settings)</h3>
-    <p>Open the app → <strong>Settings → Clear all data</strong>. As of app version 1.8.0, if you are signed in (or a sign-in session is still stored on your device) and your device reports that it is offline, "Clear all data" does not start: the app tells you that a connection is needed, because your cloud data is cleared as well. Without an account it always runs. Taskr performs a synchronous wipe in this order:</p>
+    <p>Open the app → <strong>Settings → Your data → Erase everything</strong>. In app version 1.8.2 and older, this button is called "Clear all data" and is on the Settings page itself; this policy uses that name for both. As of app version 1.8.0, if you are signed in (or a sign-in session is still stored on your device) and your device reports that it is offline, "Clear all data" does not start: the app tells you that a connection is needed, because your cloud data is cleared as well. Without an account it always runs. Taskr performs a synchronous wipe in this order:</p>
     <ol>
       <li><strong>Attachments</strong> (if you are signed in): every file you uploaded that is still linked to a task you can reach at that moment (your personal tasks and tasks in the shared lists you are still in) is deleted from Supabase Storage. Files on tasks in lists you left earlier are no longer reachable from the app; they are removed only when your account is deleted through the e-mail route (Section 10.2). The same applies to files that are no longer linked to any task.</li>
       <li><strong>Shared lists you own</strong>: each is unshared (cascade delete — see Section 5.3). All members lose access.</li>
@@ -395,7 +395,7 @@
 
     <h3>10.2 Delete your account and all remaining cloud data</h3>
     <p>You can delete your authentication account itself (e-mail + password in Supabase Auth) and any remaining cloud data in two ways.</p>
-    <p><strong>In the app</strong>: sign in, open <strong>Settings → Delete account</strong> and confirm. Taskr then, immediately and without a confirmation e-mail:</p>
+    <p><strong>In the app</strong>: sign in, open <strong>Settings → your e-mail address → Delete account</strong> (in app version 1.8.2 and older: Settings → "Delete account") and confirm. Taskr then, immediately and without a confirmation e-mail:</p>
     <ul>
       <li>Deletes every attachment you uploaded that is still linked to a task you have access to at that moment (personal tasks and tasks in the shared lists you are still in) from Supabase Storage. Files on tasks in lists you left earlier are not removed by this button; they are removed only if you delete your account through the e-mail route below instead. The same applies to files that are no longer linked to any task, for example after you cleared completed tasks that had attachments.</li>
       <li>Runs a server function (<code>delete_my_account</code>) that removes the shared lists you own together with their tasks and memberships (all members lose access), your memberships in other people's lists, your <code>user_data</code> row (tasks, notes, settings), your FCM tokens, your Pro flag in <code>pro_users</code> and finally your Supabase Auth account. Tasks you created in, or moved to, other people's shared lists stay in those lists, because they belong to those lists. In our database, the function replaces your account identifier as the creator of those tasks with a neutral marker, and the reference to you as the member who last changed a task is cleared. Copies that other members' apps already hold can still contain your identifier, and a change sent later from such a copy (for example an edit made offline before your deletion) can store it in the task again. If you attached a file to a task in another person's shared list, that task can still list the file's name and storage path, which contains the identifier of your deleted account (the file itself is deleted as described in the first point above); that identifier no longer belongs to any account.</li>
@@ -437,6 +437,10 @@
        at the URL where this page is published.</p>
 
     <h3>12.1 Version history</h3>
+    <p><strong>Version 2.9.3 (December 28, 2026)</strong>:</p>
+    <ul>
+      <li>As of app version 1.8.3, Settings has a new layout: this policy now says where to find the buttons to erase your data, delete your account and export your data, and what they are called (Sections 9, 10.1 and 10.2). What Taskr stores or sends did not change.</li>
+    </ul>
     <p><strong>Version 2.9.2 (December 28, 2026)</strong>:</p>
     <ul>
       <li>As of app version 1.8.3: the optional recurring reminder is now the Task summary, a notification that names tasks (Section 1.8).</li>
